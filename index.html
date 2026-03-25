@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Deployment Checklist</title>
+
+<style>
+/* 🔥 INDUSTRY LEVEL DARK THEME */
+
+:root {
+  --bg-main: #0f172a;           /* dark navy */
+  --bg-card: #1e293b;           /* card */
+  --bg-soft: #334155;
+
+  --text-primary: #e2e8f0;
+  --text-secondary: #94a3b8;
+
+  --border: #334155;
+
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --info: #3b82f6;
+}
+
+/* RESET */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg-main);
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+}
+
+/* PAGE */
+.page {
+  padding: 2rem;
+  max-width: 900px;
+  margin: auto;
+}
+
+/* PHASE */
+.phase {
+  margin-bottom: 2rem;
+}
+
+.phase-header {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 6px;
+}
+
+.phase-title {
+  font-weight: 500;
+}
+
+/* BADGES */
+.phase-badge {
+  font-size: 11px;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.pb-blue { background: rgba(59,130,246,0.2); color: var(--info); }
+.pb-green { background: rgba(34,197,94,0.2); color: var(--success); }
+.pb-amber { background: rgba(245,158,11,0.2); color: var(--warning); }
+
+/* STEP CARD */
+.step {
+  display: flex;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.step:hover {
+  transform: translateY(-2px);
+  border-color: var(--info);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+}
+
+/* DONE STATE */
+.step.done {
+  border-color: var(--success);
+  background: rgba(34,197,94,0.1);
+}
+
+/* CHECKBOX */
+.checkbox {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  border: 2px solid var(--border);
+}
+
+.step.done .checkbox {
+  background: var(--success);
+  border-color: var(--success);
+}
+
+/* TEXT */
+.step-title {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.step-desc {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* HEADER */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* LEFT */
+.title {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+/* RIGHT */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* PROGRESS BOX */
+.progress-box {
+  text-align: right;
+}
+
+.progress-box span {
+  display: block;
+}
+
+.small {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+/* RESET BUTTON UPGRADE */
+.reset-btn {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.reset-btn:hover {
+  background: var(--bg-soft);
+}
+
+/* CODE BLOCK */
+.code-block {
+  margin-top: 8px;
+  background: #020617;
+  padding: 10px;
+  border-radius: 8px;
+  font-family: monospace;
+  font-size: 12px;
+  border: 1px solid var(--border);
+}
+
+/* INFO + WARN */
+.info-box {
+  margin-top: 6px;
+  padding: 8px;
+  border-radius: 8px;
+  background: rgba(59,130,246,0.1);
+  color: var(--info);
+}
+
+.warn-box {
+  margin-top: 6px;
+  padding: 8px;
+  border-radius: 8px;
+  background: rgba(245,158,11,0.1);
+  color: var(--warning);
+}
+
+/* PROGRESS */
+.progress-bar-wrap {
+  margin-bottom: 20px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.bar-outer {
+  flex: 1;
+  height: 8px;
+  background: var(--bg-soft);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.bar-inner {
+  height: 100%;
+  background: linear-gradient(90deg, #22c55e, #4ade80);
+  transition: width 0.4s ease;
+}
+
+/* RESET BUTTON */
+.reset-btn {
+  display: block;
+  margin: 30px auto;
+  padding: 10px 25px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.reset-btn:hover {
+  background: var(--bg-soft);
+  transform: scale(1.05);
+}
+
+.step-body {
+  flex: 1;
+  width: 100%;
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+<div class="progress-bar-wrap">
+  <div class="bar-outer">
+    <div class="bar-inner" id="bar"></div>
+  </div>
+  <span id="prog-count">0 / 0</span>
+</div>
+
+<div class="header">
+  <div>
+    <h1 class="title">Deployment Checklist</h1>
+    <p class="subtitle">Step-by-step guide to deploy your full-stack app on AceCloud</p>
+  </div>
+
+  <div class="header-right">
+    <button class="reset-btn" id="resetBtn">Reset</button>
+  </div>
+</div>
+<!-- PHASE 1 -->
+<div class="phase">
+  <div class="phase-header">
+    <span class="phase-badge pb-blue">Phase 1</span>
+    <span class="phase-title">Local machine — prep &amp; SSH</span>
+  </div>
+
+  <div class="step">
+    <div class="checkbox"><svg class="checkmark" viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="step-body">
+      <div class="step-title">Install SSH client (Windows only)</div>
+      <div class="step-desc">Windows 10/11 already includes OpenSSH. Open Settings → Apps → Optional Features → check for "OpenSSH Client".</div>
+      <div class="code-block"><span class="comment"># Verify it works in CMD:</span>
+ssh -V</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="checkbox"><svg class="checkmark" viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="step-body">
+      <div class="step-title">Generate SSH key pair (if not done)</div>
+      <div class="step-desc">Creates a public/private key pair. Press Enter for defaults. Never share your private key.</div>
+      <div class="code-block">ssh-keygen -t ed25519 -C "your_email@example.com"
+<span class="comment"># Key saved to: C:\Users\YourName\.ssh\id_ed25519</span></div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="checkbox"><svg class="checkmark" viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="step-body">
+      <div class="step-title">Create AceCloud VM &amp; add SSH key</div>
+      <div class="step-desc">Log into AceCloud console → Create VM → Ubuntu 22.04 → 8GB+ RAM, 4+ vCPU → paste your public key content below into the SSH key field.</div>
+      <div class="code-block"><span class="comment"># Copy your public key:</span>
+type C:\Users\YourName\.ssh\id_ed25519.pub</div>
+      <div class="info-box">⚡ Choose GPU instance if you plan to run vLLM / Qwen locally. Otherwise a CPU instance is fine (use OpenAI API instead).</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="checkbox"><svg class="checkmark" viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="step-body">
+      <div class="step-title">SSH into the AceCloud server</div>
+      <div class="step-desc">Replace YOUR_SERVER_IP with the IP shown in your AceCloud dashboard.</div>
+      <div class="code-block">ssh ubuntu@YOUR_SERVER_IP
+<span class="comment"># First time? Type "yes" to trust the host fingerprint</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- PHASE 2 -->
+<div class="phase">
+  <div class="phase-header">
+    <span class="phase-badge pb-green">Phase 2</span>
+    <span class="phase-title">Server setup — Docker &amp; dependencies</span>
+  </div>
+
+  <div class="step">
+    <div class="checkbox"><svg class="checkmark" viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="step-body">
+      <div class="step-title">Update packages &amp; install Docker</div>
+      <div class="step-desc">Run these on the server (after SSH in). Docker will manage all your services.</div>
+      <div class="code-block">sudo apt update && sudo apt upgrade -y
+sudo apt install -y docker.io docker-compose git curl
+sudo systemctl enable --now docker
+sudo usermod -aG docker $USER
+newgrp docker
+<span class="comment"># Verify:</span>
+docker --version && docker-compose --version</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="checkbox"><svg class="checkmark" viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="step-body">
+      <div class="step-title">Install Node.js 18+ (for local dev / optional on server)</div>
+      <div class="step-desc">Only needed if you plan to build the frontend on the server directly. Recommended: use Docker to build instead.</div>
+      <div class="code-block">curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
+sudo apt install -y nodejs
+node -v && npm -v</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="checkbox"><svg class="checkmark" viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="step-body">
+      <div class="step-title">Install Nginx (reverse proxy)</div>
+      <div class="step-desc">Nginx will route domain traffic to your frontend (port 3000) and backend (port 8000).</div>
+      <div class="code-block">sudo apt install -y nginx
+sudo systemctl enable --now nginx
+<span class="comment"># Test: visit http://YOUR_SERVER_IP — should show Nginx page</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- PHASE 3 -->
+<div class="phase">
+  <div class="phase-header">
+    <span class="phase-badge pb-amber">Phase 3</span>
+    <span class="phase-title">Deploy code — clone &amp; configure</span>
+  </div>
+
+  <div class="step">
+    <div class="checkbox"><svg class="checkmark" viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="step-body">
+      <div class="step-title">Clone your repository</div>
+      <div class="step-desc">From the server. If private repo, set up a deploy key or personal access token first.</div>
+      <div class="code-block">cd /home/ubuntu
+git clone https://github.com/yourname/DocIntel.git
+cd DocIntel
+ls <span class="comment"># Should see: frontend/, backend/, docker-compose.yml</span></div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="checkbox"><svg class="checkmark" viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="step-body">
+      <div class="step-title">Create backend Dockerfile</div>
+      <div class="step-desc">Inside your backend/ folder.</div>
+      <div class="code-block"><span class="comment"># backend/Dockerfile</span>
+FROM python:3.11-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY . .
+EXPOSE 8000
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="checkbox"><svg class="checkmark" viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="step-body">
+      <div class="step-title">Create frontend Dockerfile</div>
+      <div class="step-desc">Inside your frontend/ folder. Uses multi-stage build for optimised image.</div>
+      <div class="code-block"><span class="comment"># frontend/Dockerfile</span>
+FROM node:18-alpine AS builder
+WORKDIR /app
+COPY package*.json .
+RUN npm ci
+COPY . .
+RUN npm run build
+
+FROM node:18-alpine
+WORKDIR /app
+COPY --from=builder /app/.next ./.next
+COPY --from=builder /app/public ./public
+COPY --from=builder /app/package.json .
+RUN npm install --omit=dev
+EXPOSE 3000
+CMD ["npm", "start"]</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="checkbox"><svg class="checkmark" viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="step-body">
+      <div class="step-title">Create docker-compose.yml</div>
+      <div class="step-desc">Root of project. Defines all services together.</div>
+      <div class="code-block">version: "3.9"
+services:
+frontend:
+  build: ./frontend
+  ports: ["3000:3000"]
+  environment:
+    - NEXT_PUBLIC_API_URL=http://YOUR_SERVER_IP:8000
+    - NEXT_PUBLIC_SOCKET_URL=http://YOUR_SERVER_IP:8000
+  depends_on: [backend]
+
+backend:
+  build: ./backend
+  ports: ["8000:8000"]
+  environment:
+    - DATABASE_URL=postgresql://user:pass@db:5432/docintel
+    - OPENAI_API_KEY=${OPENAI_API_KEY}
+    - QDRANT_HOST=qdrant
+    - QDRANT_PORT=6333
+  depends_on: [db, qdrant]
+
+db:
+  image: postgres:15
+  volumes: [pg_data:/var/lib/postgresql/data]
+  environment:
+    POSTGRES_USER: user
+    POSTGRES_PASSWORD: pass
+    POSTGRES_DB: docintel
+  ports: ["5432:5432"]
+
+qdrant:
+  image: qdrant/qdrant
+  ports: ["6333:6333"]
+  volumes: [qdrant_data:/qdrant/storage]
+
+volumes:
+pg_data:
+qdrant_data:</div>
+      <div class="warn-box">⚠️ Never hardcode passwords in production. Use a .env file and add it to .gitignore.</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="checkbox"><svg class="checkmark" viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="step-body">
+      <div class="step-title">Create .env file on server</div>
+      <div class="step-desc">All secrets go here. Never commit this file to Git.</div>
+      <div class="code-block">nano .env
+
+<span class="comment"># Paste these and fill in your values:</span>
+OPENAI_API_KEY=sk-xxxxxxxxxxxxxxxxxxxxxxxx
+PINECONE_API_KEY=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+PINECONE_ENV=us-east-1-aws
+DB_PASSWORD=your_secure_password_here
+LLAMAPARSE_API_KEY=your_key_here
+
+<span class="comment"># Save: Ctrl+O → Enter → Ctrl+X</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- PHASE 4 -->
+<div class="phase">
+  <div class="phase-header">
+    <span class="phase-badge pb-purple">Phase 4</span>
+    <span class="phase-title">Build &amp; run</span>
+  </div>
+
+  <div class="step">
+    <div class="checkbox"><svg class="checkmark" viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="step-body">
+      <div class="step-title">Open firewall ports on AceCloud</div>
+      <div class="step-desc">In the AceCloud console, open these ports under Security / Firewall rules.</div>
+      <div class="code-block"><span class="comment"># Ports to open in AceCloud dashboard:</span>
+22    ← SSH
+80    ← HTTP (Nginx)
+443   ← HTTPS
+3000  ← Frontend (temp, until Nginx set up)
+8000  ← Backend (temp, until Nginx set up)
+6333  ← Qdrant (optional, internal only is fine)</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="checkbox"><svg class="checkmark" viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="step-body">
+      <div class="step-title">Build &amp; start all containers</div>
+      <div class="step-desc">First run takes 5-15 min depending on image sizes. Watch for any errors.</div>
+      <div class="code-block">docker-compose up -d --build
+
+<span class="comment"># Check all containers are running:</span>
+docker-compose ps
+
+<span class="comment"># View logs live:</span>
+docker-compose logs -f
+
+<span class="comment"># View logs for one service only:</span>
+docker-compose logs -f backend</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="checkbox"><svg class="checkmark" viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="step-body">
+      <div class="step-title">Run Alembic DB migrations</div>
+      <div class="step-desc">Apply your SQLAlchemy schema to PostgreSQL.</div>
+      <div class="code-block">docker-compose exec backend alembic upgrade head
+<span class="comment"># Should print: "Running upgrade ... -> head"</span></div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="checkbox"><svg class="checkmark" viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="step-body">
+      <div class="step-title">Test your app is live</div>
+      <div class="step-desc">From your local browser.</div>
+      <div class="code-block">Frontend:  http://YOUR_SERVER_IP:3000
+Backend:   http://YOUR_SERVER_IP:8000
+API docs:  http://YOUR_SERVER_IP:8000/docs   ← FastAPI Swagger UI
+Qdrant UI: http://YOUR_SERVER_IP:6333/dashboard</div>
+    </div>
+  </div>
+</div>
+
+<!-- PHASE 5 -->
+<div class="phase">
+  <div class="phase-header">
+    <span class="phase-badge pb-coral">Phase 5</span>
+    <span class="phase-title">Domain + HTTPS + Nginx config</span>
+  </div>
+
+  <div class="step">
+    <div class="checkbox"><svg class="checkmark" viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="step-body">
+      <div class="step-title">Point your domain DNS to the server IP</div>
+      <div class="step-desc">In your domain registrar, add two A records. Wait 5-30 min for DNS to propagate.</div>
+      <div class="code-block">Type   Name          Value
+A      @             YOUR_SERVER_IP     ← yourdomain.com
+A      api           YOUR_SERVER_IP     ← api.yourdomain.com</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="checkbox"><svg class="checkmark" viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="step-body">
+      <div class="step-title">Configure Nginx reverse proxy</div>
+      <div class="step-desc">Two server blocks — one for frontend, one for backend + WebSocket.</div>
+      <div class="code-block">sudo nano /etc/nginx/sites-available/docintel
+
+<span class="comment"># Paste this config:</span>
+server {
+  listen 80;
+  server_name yourdomain.com;
+  location / {
+      proxy_pass http://localhost:3000;
+      proxy_http_version 1.1;
+      proxy_set_header Upgrade $http_upgrade;
+      proxy_set_header Connection 'upgrade';
+      proxy_set_header Host $host;
+  }
+}
+server {
+  listen 80;
+  server_name api.yourdomain.com;
+  location / {
+      proxy_pass http://localhost:8000;
+      proxy_http_version 1.1;
+      proxy_set_header Upgrade $http_upgrade;    <span class="comment"># ← WebSocket support</span>
+      proxy_set_header Connection 'upgrade';
+      proxy_set_header Host $host;
+  }
+}
+
+sudo ln -s /etc/nginx/sites-available/docintel /etc/nginx/sites-enabled/
+sudo nginx -t       <span class="comment"># test config</span>
+sudo systemctl reload nginx</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="checkbox"><svg class="checkmark" viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="step-body">
+      <div class="step-title">Install SSL certificate (HTTPS)</div>
+      <div class="step-desc">Free certificate via Let's Encrypt. Certbot auto-updates Nginx config.</div>
+      <div class="code-block">sudo apt install -y certbot python3-certbot-nginx
+sudo certbot --nginx -d yourdomain.com -d api.yourdomain.com
+<span class="comment"># Enter your email, agree to terms, choose redirect HTTP→HTTPS</span>
+<span class="comment"># Done! App now runs on https://yourdomain.com</span></div>
+      <div class="info-box">🔒 Certbot auto-renews every 90 days. Test renewal with: <code>sudo certbot renew --dry-run</code></div>
+    </div>
+  </div>
+</div>
+
+<!-- PHASE 6 -->
+<div class="phase">
+  <div class="phase-header">
+    <span class="phase-badge pb-blue">Phase 6</span>
+    <span class="phase-title">Maintenance &amp; updates</span>
+  </div>
+
+  <div class="step">
+    <div class="checkbox"><svg class="checkmark" viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="step-body">
+      <div class="step-title">How to deploy code updates</div>
+      <div class="step-desc">Every time you push new code, run this on the server.</div>
+      <div class="code-block">cd /home/ubuntu/DocIntel
+git pull origin main
+docker-compose up -d --build
+<span class="comment"># Zero-downtime: old containers keep running while new ones build</span></div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="checkbox"><svg class="checkmark" viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="step-body">
+      <div class="step-title">Useful maintenance commands</div>
+      <div class="step-desc">Keep handy for debugging.</div>
+      <div class="code-block"><span class="comment"># Stop everything:</span>
+docker-compose down
+
+<span class="comment"># Restart one service:</span>
+docker-compose restart backend
+
+<span class="comment"># Enter a running container shell:</span>
+docker-compose exec backend bash
+
+<span class="comment"># Check disk usage:</span>
+docker system df
+
+<span class="comment"># Clean up old images:</span>
+docker system prune -f</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="checkbox"><svg class="checkmark" viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="step-body">
+      <div class="step-title">(Optional) GPU: run vLLM / Qwen self-hosted</div>
+      <div class="step-desc">Only on a GPU VM. Add to docker-compose or run standalone.</div>
+      <div class="code-block"><span class="comment"># Install CUDA drivers (once):</span>
+sudo apt install -y nvidia-cuda-toolkit
+
+<span class="comment"># Run vLLM as a service:</span>
+pip install vllm
+python -m vllm.entrypoints.api_server \
+--model Qwen/Qwen-VL \
+--host 0.0.0.0 \
+--port 8080
+<span class="comment"># Point your backend to: http://localhost:8080</span></div>
+      <div class="warn-box">⚠️ GPU VMs cost significantly more. Start with OpenAI API, switch later if needed.</div>
+    </div>
+</div>
+
+
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+  
+    const STEPS_KEY = "ace_steps";
+    const steps = document.querySelectorAll(".step");
+  
+    function updateProgress() {
+      const done = document.querySelectorAll(".step.done").length;
+      const total = steps.length;
+  
+      document.getElementById("prog-count").textContent = done + " / " + total;
+      document.getElementById("bar").style.width = (done / total * 100) + "%";
+    }
+  
+    function saveState() {
+      const state = Array.from(steps).map(s => s.classList.contains("done"));
+      localStorage.setItem(STEPS_KEY, JSON.stringify(state));
+    }
+  
+    function loadState() {
+      const state = JSON.parse(localStorage.getItem(STEPS_KEY) || "[]");
+  
+      steps.forEach((s, i) => {
+        if (state[i]) s.classList.add("done");
+      });
+  
+      updateProgress();
+    }
+  
+    function toggleStep(step) {
+      step.classList.toggle("done");
+      saveState();
+      updateProgress();
+    }
+  
+    function resetAll() {
+      steps.forEach(s => s.classList.remove("done"));
+      localStorage.removeItem(STEPS_KEY);
+      updateProgress();
+    }
+  
+    // ✅ FIXED STEP CLICK HANDLING
+    steps.forEach(step => {
+      step.addEventListener("click", function (e) {
+  
+        // ❗ Prevent reset button click affecting steps
+        if (e.target.closest("#resetBtn")) return;
+  
+        toggleStep(step);
+      });
+    });
+  
+    // ✅ FIXED RESET BUTTON
+    document.getElementById("resetBtn").addEventListener("click", function (e) {
+      e.stopPropagation(); // 🔥 stops bubbling to step
+      resetAll();
+    });
+  
+    loadState();
+  });
+  </script>
+
+</body>
+</html>
